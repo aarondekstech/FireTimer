@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FireTimer History</title>
+    <link rel="stylesheet" href="history.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="page__header">
+        <div>
+          <h1>FireTimer History</h1>
+          <p class="page__subtitle">Review, edit, export, and import tracked work time</p>
+        </div>
+        <div class="header-actions">
+          <button type="button" id="addEntryButton" class="btn btn-primary">Add entry</button>
+          <button type="button" id="exportCsvButton" class="btn btn-secondary">Export CSV</button>
+          <button type="button" id="exportJsonButton" class="btn btn-secondary">Export JSON</button>
+          <label class="btn btn-secondary file-button">
+            Import JSON
+            <input type="file" id="importJsonInput" accept="application/json,.json" hidden />
+          </label>
+          <button type="button" id="clearAllButton" class="btn btn-danger">Clear all data</button>
+        </div>
+      </header>
+
+      <section class="panel summary-panel" aria-labelledby="summaryHeading">
+        <h2 id="summaryHeading">Summary</h2>
+        <div class="summary-grid">
+          <article class="summary-card">
+            <h3>Today</h3>
+            <p id="summaryToday">00:00:00</p>
+          </article>
+          <article class="summary-card">
+            <h3>This week</h3>
+            <p id="summaryWeek">00:00:00</p>
+          </article>
+          <article class="summary-card">
+            <h3>Filtered total</h3>
+            <p id="summaryFiltered">00:00:00</p>
+          </article>
+          <article class="summary-card">
+            <h3>Overall total</h3>
+            <p id="summaryOverall">00:00:00</p>
+          </article>
+        </div>
+        <div class="category-totals">
+          <h3>Time by category</h3>
+          <ul id="categoryTotalsList" class="category-totals__list"></ul>
+        </div>
+      </section>
+
+      <section class="panel filters-panel" aria-labelledby="filtersHeading">
+        <h2 id="filtersHeading">Filters</h2>
+        <form id="filtersForm" class="filters-form">
+          <div class="field">
+            <label for="filterDateFrom">From date</label>
+            <input type="date" id="filterDateFrom" name="dateFrom" />
+          </div>
+          <div class="field">
+            <label for="filterDateTo">To date</label>
+            <input type="date" id="filterDateTo" name="dateTo" />
+          </div>
+          <div class="field">
+            <label for="filterCategory">Category</label>
+            <select id="filterCategory" name="category">
+              <option value="">All categories</option>
+            </select>
+          </div>
+          <div class="field field--wide">
+            <label for="filterSearch">Search description</label>
+            <input
+              type="search"
+              id="filterSearch"
+              name="searchText"
+              placeholder="Search descriptions…"
+            />
+          </div>
+          <div class="field field--actions">
+            <button type="button" id="clearFiltersButton" class="btn btn-link">Clear filters</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel entries-panel" aria-labelledby="entriesHeading">
+        <div class="entries-panel__header">
+          <h2 id="entriesHeading">Entries</h2>
+          <p id="entriesCount" class="entries-count">0 entries</p>
+        </div>
+        <div id="entriesContainer" class="entries-container">
+          <p class="empty-state">No entries match the current filters.</p>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="entryDialog" class="entry-dialog">
+      <form id="entryForm" method="dialog" class="entry-form">
+        <h2 id="entryDialogTitle">Edit entry</h2>
+        <input type="hidden" id="entryId" name="entryId" />
+
+        <div class="field">
+          <label for="entryCategory">Category</label>
+          <select id="entryCategory" name="category" required></select>
+        </div>
+
+        <div class="field">
+          <label for="entryDescription">Description</label>
+          <textarea id="entryDescription" name="description" rows="3" maxlength="500" required></textarea>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="entryStartedAt">Start</label>
+            <input type="datetime-local" id="entryStartedAt" name="startedAt" required />
+          </div>
+          <div class="field">
+            <label for="entryEndedAt">End</label>
+            <input type="datetime-local" id="entryEndedAt" name="endedAt" required />
+          </div>
+        </div>
+
+        <p id="entryFormError" class="form-error" role="alert" hidden></p>
+
+        <div class="dialog-actions">
+          <button type="button" id="cancelEntryButton" class="btn btn-link">Cancel</button>
+          <button type="submit" id="saveEntryButton" class="btn btn-primary">Save entry</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="../shared/constants.js"></script>
+    <script src="../shared/utils.js"></script>
+    <script src="../shared/storage.js"></script>
+    <script src="history.js"></script>
+  </body>
+</html>

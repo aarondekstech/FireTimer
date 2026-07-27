@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FireTimer</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="popup">
+      <header class="popup__header">
+        <h1>FireTimer</h1>
+        <p class="popup__subtitle">Track work-related time</p>
+      </header>
+
+      <section id="timerStatus" class="status-card" aria-live="polite">
+        <div class="status-card__row">
+          <span class="status-indicator" id="statusIndicator" aria-hidden="true"></span>
+          <span id="statusLabel">Timer stopped</span>
+        </div>
+        <p class="elapsed-time" id="elapsedTime" aria-label="Elapsed time">00:00:00</p>
+      </section>
+
+      <form id="timerForm" class="timer-form">
+        <div class="field">
+          <label for="categorySelect">Category</label>
+          <select id="categorySelect" name="category" required>
+            <option value="">Select category…</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="descriptionInput">Description</label>
+          <textarea
+            id="descriptionInput"
+            name="description"
+            rows="3"
+            maxlength="500"
+            placeholder="What are you working on?"
+            required
+          ></textarea>
+        </div>
+
+        <p id="formError" class="form-error" role="alert" hidden></p>
+
+        <div class="actions">
+          <button type="button" id="startButton" class="btn btn-primary">Start timer</button>
+          <button type="button" id="stopButton" class="btn btn-danger" hidden>Stop timer</button>
+        </div>
+      </form>
+
+      <section class="today-summary" aria-labelledby="todaySummaryHeading">
+        <h2 id="todaySummaryHeading">Today</h2>
+        <p class="today-summary__value" id="todayTotal">00:00:00</p>
+      </section>
+
+      <footer class="popup__footer">
+        <button type="button" id="openHistoryButton" class="btn btn-link">Open history &amp; reports</button>
+      </footer>
+    </main>
+
+    <script src="../shared/constants.js"></script>
+    <script src="../shared/utils.js"></script>
+    <script src="../shared/storage.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>
